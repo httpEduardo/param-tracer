@@ -58,16 +58,50 @@ export function analyze(urlStr: string): Result {
   return { url: urlStr, tags };
 }
 
-function parseArgs(argv: string[]): { input: string; json: boolean } {
-  const idx = argv.findIndex((a) => a === "--input" || a === "-i");
-  return {
-    input: idx !== -1 && argv[idx + 1] ? argv[idx + 1] : "urls.txt",
-    json: argv.includes("--json"),
-  };
+function parseArgs(argv: string[]): { input: string; json: boolean; help: boolean } {
+  let input = "urls.txt";
+  let json = false;
+  let help = false;
+
+  for (let i = 0; i < argv.length; i++) {
+    switch (argv[i]) {
+      case "--input":
+      case "-i":
+        if (!argv[i + 1] || argv[i + 1].startsWith("-")) {
+          throw new Error(`${argv[i]} needs a file path`);
+        }
+        input = argv[++i];
+        break;
+      case "--json":
+        json = true;
+        break;
+      case "--help":
+      case "-h":
+        help = true;
+        break;
+      default:
+        throw new Error(`unknown argument: ${argv[i]}`);
+    }
+  }
+  return { input, json, help };
 }
 
 function main(): number {
-  const args = parseArgs(process.argv.slice(2));
+  let args: ReturnType<typeof parseArgs>;
+  try {
+    args = parseArgs(process.argv.slice(2));
+  } catch (err) {
+    console.error(`error: ${(err as Error).message}`);
+    console.error("usage: param-tracer [--input FILE] [--json]");
+    return 2;
+  }
+  if (args.help) {
+    console.log("usage: param-tracer [--input FILE] [--json]");
+    console.log("  --input, -i  file with one URL per line (default: urls.txt)");
+    console.log("  --json       print results as JSON");
+    console.log("  --help, -h   show this help");
+    return 0;
+  }
   let raw: string;
   try {
     raw = fs.readFileSync(args.input, "utf-8");

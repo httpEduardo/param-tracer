@@ -1,6 +1,6 @@
 # param-tracer
 
-Scans a list of URLs and highlights query parameters that often lead to **open redirects** or expose **debug/privileged behaviour**. Handy for triaging crawler output, proxy history or access logs before manual testing.
+`param-tracer` reviews URL lists and flags query parameters commonly associated with open redirects or debug and administrative features. Use it to prioritize crawler output, proxy history, or access logs for manual review.
 
 ## Checks
 
@@ -12,7 +12,9 @@ Parameter names are matched case-insensitively.
 
 ## Usage
 
-Requires Node.js 18+.
+## Requirements
+
+- Node.js 18 or later
 
 ```bash
 npm install
@@ -30,12 +32,19 @@ FLAGGED  https://app.example.com/sso?redirect_uri=https://app.example.com/callba
 FLAGGED  https://app.example.com/admin/users?verbose=1  [debug:verbose, admin-path]
 ```
 
-Options:
+## Options
 
 - `--input`, `-i` — file with one URL per line (default `urls.txt`; `#` lines are ignored)
 - `--json` — print results as JSON
+- `--help`, `-h` — show command usage
 
-The process exits with `1` when an open redirect candidate is found, `2` if the input can't be read, and `0` otherwise.
+Unknown options and missing input values are reported as usage errors.
+
+## Exit status
+
+- `0` — no open redirect candidate found, or help was requested
+- `1` — at least one open redirect candidate found
+- `2` — invalid arguments or the input file could not be read
 
 ## Development
 
