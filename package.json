@@ -1,0 +1,19 @@
+{
+  "name": "param-tracer",
+  "version": "1.0.0",
+  "description": "Flag URL parameters commonly abused for open redirects and debug access.",
+  "license": "MIT",
+  "author": "Eduardo",
+  "main": "dist/app.js",
+  "bin": { "param-tracer": "dist/app.js" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/app.js --input urls.txt",
+    "test": "tsc && node --test dist/app.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}

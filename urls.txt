@@ -2,3 +2,6 @@ https://app.example.com/login?next=https://evil.test
 https://app.example.com/report?debug=true
 https://app.example.com/profile?redirect=/dashboard
 https://app.example.com/search?q=test
+https://app.example.com/logout?returnUrl=//evil.test
+https://app.example.com/sso?redirect_uri=https://app.example.com/callback
+https://app.example.com/admin/users?verbose=1
